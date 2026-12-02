@@ -159,7 +159,7 @@ function start(){
 function loadGroup(){
   S.loadSeq++; S.cur=null; S.counts={}; S.memos=[]; S.draft=null; S.active=null;
   call(get({api:'group', g:GROUP_TOKEN})).then(function(g){
-    S.jo=g.jo; S.essays=g.essays; S.open=g.open; S.from=g.from; S.until=g.until; S.teacher=!!g.teacher;
+    S.jo=g.jo; S.essays=g.essays; S.open=g.open; S.readable=!!(g.readable||g.open); S.from=g.from; S.until=g.until; S.teacher=!!g.teacher;
     if(S.teacher) S.me=TEACHER_NICK;
     else { S.members = g.members || g.essays.map(function(e){return e.nick;}); var saved = load('me_'+S.jo); S.me = (saved && S.members.indexOf(saved)>=0) ? saved : ''; }
     shell();
@@ -220,7 +220,7 @@ function openEssay(nick){
   renderTabs(); renderSide();
   var wrap=document.getElementById('pages'); document.getElementById('viewer').scrollTop=0;
   if(!S.me){ wrap.innerHTML='<div class="gate"><b>먼저 위쪽 ‘나는’ 칸에서 내 닉네임을 골라 주세요.</b><p>닉네임을 고르면 글이 나타납니다. 글 위에는 내 닉네임이 옅게 표시됩니다.</p></div>'; return; }
-  if(!S.open){ wrap.innerHTML='<div class="gate"><b>지금은 열람 기간이 아닙니다.</b><p>'+esc(periodText())+'</p></div>'; return; }
+  if(!S.readable){ wrap.innerHTML='<div class="gate"><b>지금은 열람 기간이 아닙니다.</b><p>'+esc(periodText())+'</p></div>'; return; }
   wrap.innerHTML='<div class="loading">글을 불러오는 중…</div>';
   call(get({api:'comments', g:GROUP_TOKEN, essay:nick})).then(function(list){
     if(seq!==S.loadSeq) return; S.memos=list; S.counts[nick]=topLevel().length; renderTabs(); renderSide(); drawHighlights();
@@ -374,7 +374,7 @@ function renderSide(){
   var can = S.me && S.open;
   var h='<div class="side-head"><b>메모 '+tops.length+'개</b><button class="ghost" id="whole" type="button"'+(can?'':' disabled')+'>글 전체에 메모</button></div>';
   if(!S.me) h+='<div class="help">먼저 위쪽 <b>나는</b> 칸에서 내 닉네임을 골라 주세요. 메모마다 이 닉네임이 붙습니다.</div>';
-  else if(!S.open) h+='<div class="help">지금은 메모를 쓸 수 있는 기간이 아닙니다. '+esc(periodText())+'</div>';
+  else if(!S.open) h+='<div class="help">메모 작성 기간이 끝났습니다. 지금은 읽기만 할 수 있습니다.</div>';
   else if(!tops.length && !S.draft) h+='<div class="help">글에서 문장을 드래그하면 <b>＋ 메모 달기</b> 버튼이 나타납니다. 글 전체에 대한 의견은 오른쪽 위 버튼으로 남길 수 있어요.</div>';
   if(S.draft){
     h+='<div class="composer">'+(S.draft.quote?'<p class="q">“'+esc(S.draft.quote)+'”</p>':'<p class="q">글 전체에 대한 메모</p>')+
