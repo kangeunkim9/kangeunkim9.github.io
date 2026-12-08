@@ -6,7 +6,7 @@
 
 | 파일 | 내용 |
 |---|---|
-| `index.html` | 첫 화면 (메뉴 네 개: Kim Kang-eun, Korean Literature Book Club, Classical Novel World, Bangakbon Reader) |
+| `index.html` | 첫 화면 (메뉴 네 개: Kim Kang-eun, Korean Literature Book Club, Classical Novel World, Gososeol Reader) |
 | `about.html` | Kim Kang-eun > Profile (소개, 학력, 경력, 수상) |
 | `publications.html` | Talks & Publications |
 | `teaching.html` | Teaching & Projects |
