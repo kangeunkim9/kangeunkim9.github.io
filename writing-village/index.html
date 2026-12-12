@@ -1281,10 +1281,10 @@ function workMusic(w){const k=WORK_BGM[w.id]||'dusk',T=BGM_TRACKS[k];let el=docu
 function route(){
   if(cleanup){cleanup();cleanup=null;}
   const m=/^#([wr])(\d+)$/.exec(location.hash);const w=m&&W.find(x=>x.id===+m[2]);
-  if(!w){const wb=document.getElementById('wbgm');if(wb)wb.remove();if(BGM.on&&BGM_TRACKS[BGM.track]&&BGM_TRACKS[BGM.track].work)BGM.stop();}
+  if(!w||m[1]!=='r'){const wb=document.getElementById('wbgm');if(wb)wb.remove();if(BGM.on&&BGM_TRACKS[BGM.track]&&BGM_TRACKS[BGM.track].work)BGM.stop();}
   if(location.hash==='#list'){shelf();scrollTo(0,0);return;}
   if(!w){townPage();return;}
-  m[1]==='w'?intro(w):reader(w);workMusic(w);
+  if(m[1]==='w')intro(w);else{reader(w);workMusic(w);}
 }
 addEventListener('hashchange',route);
 let lastWide=matchMedia('(min-width:900px)').matches;
