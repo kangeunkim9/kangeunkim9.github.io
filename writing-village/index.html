@@ -1278,7 +1278,25 @@ function reader(w){
 
 function go(h){if(location.hash===h)route();else location.hash=h;}
 const WORK_BGM={1:'letter',2:'tension',3:'night',4:'resolve',5:'letter',6:'hope',7:'hope',8:'desert',9:'tension',10:'resolve',11:'hope',12:'dusk',13:'resolve',14:'clock'};
-function workMusic(w){const k=WORK_BGM[w.id]||'dusk',T=BGM_TRACKS[k];let el=document.getElementById('wbgm');
+// 본문 배경음악: 고른 실제 음원(music/mN.mp3)이 있으면 그것을, 없으면 직접 만든 곡을 튼다
+const WORK_MOOD={1:1,5:1,2:2,9:2,6:3,7:3,11:3,4:4,12:4,13:4,8:5,10:5,3:6,14:7};
+const MOOD_FILE={1:'music/m1.mp3',5:'music/m5.mp3'};
+const MOOD_NAME={1:'따뜻한 피아노',2:'긴장',3:'쓸쓸하지만 희망',4:'다시 일어서기',5:'시대극의 애수',6:'도시의 밤',7:'반복되는 하루'};
+let WA=null;
+const waFade=(a,to,ms,then)=>{if(!a)return;clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);if(then)then();}},40);};
+function stopWorkAudio(){if(WA){const a=WA;WA=null;waFade(a,0,700,()=>{a.pause();a.src='';});}}
+function workMusic(w){const mood=WORK_MOOD[w.id],file=MOOD_FILE[mood];if(!file){stopWorkAudio();return workSynth(w);}
+  if(BGM.on)BGM.stop();
+  let el=document.getElementById('wbgm');if(el)el.remove();el=document.createElement('button');el.id='wbgm';el.className='wbgm inbar';el.type='button';
+  const hb=document.querySelector('.bar .wrap #sm');if(hb)hb.before(el);else{el.classList.remove('inbar');document.body.appendChild(el);}
+  if(!WA||WA._src!==file){stopWorkAudio();const a=new Audio(file);a.loop=true;a.preload='auto';a.volume=0;a._src=file;WA=a;a.addEventListener('playing',()=>draw());a.addEventListener('pause',()=>draw());}
+  const a=WA;const isOn=()=>a&&!a.paused;
+  const draw=()=>{if(!document.body.contains(el))return;const on=isOn();el.setAttribute('aria-pressed',on);el.title=on?'이 작품의 음악 끄기':'이 작품의 음악 듣기';el.innerHTML=on?`<i>♪</i><span>${MOOD_NAME[mood]}</span>`:`<i>♪</i><span>음악 켜기</span>`;};
+  const play=()=>{const p=a.play();if(p&&p.then)p.then(()=>{waFade(a,.55,1500);draw();},()=>{draw();});};
+  el.onclick=()=>{if(isOn()){waFade(a,0,500,()=>a.pause());store.set('bgm',0);}else{store.set('bgm',1);play();}};
+  if(store.get('bgm',1)!==0){if(a.paused)play();const EV=['pointerup','touchend','click','keydown'];const g=e=>{if(e.target&&e.target.closest&&e.target.closest('#wbgm'))return;EV.forEach(n=>removeEventListener(n,g,true));if(store.get('bgm',1)!==0&&WA===a&&a.paused)play();};EV.forEach(n=>addEventListener(n,g,true));}
+  draw();}
+function workSynth(w){const k=WORK_BGM[w.id]||'dusk',T=BGM_TRACKS[k];let el=document.getElementById('wbgm');
   if(el)el.remove();el=document.createElement('button');el.id='wbgm';el.className='wbgm';el.type='button';const hb=document.querySelector('.bar .wrap #sm');const ib=document.querySelector('.intro #bk');if(hb){el.classList.add('inbar');hb.before(el);}else if(ib){el.classList.add('inback');ib.after(el);}else document.body.appendChild(el);
   const draw=()=>{const on=BGM.on&&BGM.track===k&&!!BGM.ctx&&BGM.ctx.state==='running';el.setAttribute('aria-pressed',on);el.title=on?'이 작품의 음악 끄기':'이 작품의 음악 듣기';el.innerHTML=el.classList.contains('inback')?(on?`<i>♪</i><span><b>${T.name}</b></span><em>끄기</em>`:`<i>♪</i><span>이 작품의 음악 듣기</span>`):el.classList.contains('inbar')?(on?`<i>♪</i><span>${T.name}</span>`:`<i>♪</i><span>음악 켜기</span>`):(on?`<i>♪</i><span>이 작품의 음악 · <b>${T.name}</b></span><em>끄기</em>`:`<i>♪</i><span>이 작품의 음악 듣기</span>`);};
   const play=()=>{if(BGM.on&&BGM.track===k)return;if(BGM.on)BGM.setTrack(k);else{BGM.track=k;BGM.start();}};
@@ -1288,7 +1306,7 @@ function workMusic(w){const k=WORK_BGM[w.id]||'dusk',T=BGM_TRACKS[k];let el=docu
 function route(){
   if(cleanup){cleanup();cleanup=null;}
   const m=/^#([wr])(\d+)$/.exec(location.hash);const w=m&&W.find(x=>x.id===+m[2]);
-  if(!w||m[1]!=='r'){const wb=document.getElementById('wbgm');if(wb)wb.remove();if(BGM.on&&BGM_TRACKS[BGM.track]&&BGM_TRACKS[BGM.track].work)BGM.stop();}
+  if(!w||m[1]!=='r'){stopWorkAudio();const wb=document.getElementById('wbgm');if(wb)wb.remove();if(BGM.on&&BGM_TRACKS[BGM.track]&&BGM_TRACKS[BGM.track].work)BGM.stop();}
   if(location.hash==='#list'){shelf();scrollTo(0,0);return;}
   if(!w){townPage();return;}
   if(m[1]==='w')intro(w);else{reader(w);workMusic(w);}
