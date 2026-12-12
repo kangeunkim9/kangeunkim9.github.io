@@ -545,6 +545,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .ufire .ftag.other{opacity:.8;font-weight:500}
 .online.solo i{background:#9a8f99!important;box-shadow:none!important;animation:none!important}
 .online.solo{opacity:.85}
+.wbgm{position:fixed;z-index:60;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;border:1px solid #f2b27a66;background:#211b29e6;color:#fbe9c7;border-radius:999px;padding:7px 14px 7px 10px;font:500 13px/1.2 "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 8px 18px -10px #000;max-width:calc(100vw - 28px)}
+.wbgm i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#f2b27a;color:#211b29;font-size:12px}
+.wbgm[aria-pressed=true] i{animation:wbp 1.6s ease-in-out infinite}
+.wbgm b{color:#f6c98f;font-weight:700}
+.wbgm em{font-style:normal;font-size:11.5px;color:#b9abb2;border-left:1px solid #ffffff2e;padding-left:8px;white-space:nowrap}
+.wbgm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wbgm.inbar{position:static;box-shadow:none;background:#ffffff1a;border-color:#ffffff33;padding:4px 10px 4px 5px;font-size:12px;max-width:42vw;flex:none}
+.wbgm.inbar i{width:20px;height:20px}
+.wbgm.inbar[aria-pressed=false]{opacity:.75}
+.wbgm.inback{position:static;display:inline-flex;vertical-align:top;margin:0 0 18px 8px;box-shadow:none;padding:8px 14px 8px 8px;max-width:calc(100% - 130px)}
+@keyframes wbp{50%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.wbgm i{animation:none!important}}
 </style>
 
 <main id="app"><div class="wrap" style="padding-block:40px">작품을 불러오는 중이에요…</div></main>
@@ -675,7 +687,12 @@ const BGM_TRACKS={
     A:{ch:[[48,64,67],[45,64,69],[41,65,69],[43,62,67],[48,64,67],[45,64,69],[43,62,65],[48,64,67]],
        mel:[[[76,1],[79,1],[76,1]],[[72,2],[69,1]],[[69,1],[72,1],[77,1]],[[74,2],[71,1]],[[76,1],[79,1],[84,1]],[[81,1.5],[79,.5],[76,1]],[[77,1],[76,1],[74,1]],[[72,2],[N,1]]]},
     B:{ch:[[41,65,69],[48,64,67],[50,65,69],[43,62,67],[48,64,67],[45,64,69],[43,62,65],[48,64,67]],
-       mel:[[[81,1],[79,1],[77,1]],[[76,2],[79,1]],[[77,1],[76,1],[74,1]],[[67,1],[71,1],[74,1]],[[76,1],[74,1],[72,1]],[[69,1],[72,1],[76,1]],[[74,1.5],[76,.5],[74,1]],[[72,3]]]}}}};
+       mel:[[[81,1],[79,1],[77,1]],[[76,2],[79,1]],[[77,1],[76,1],[74,1]],[[67,1],[71,1],[74,1]],[[76,1],[74,1],[72,1]],[[69,1],[72,1],[76,1]],[[74,1.5],[76,.5],[74,1]],[[72,3]]]}}},
+  letter:{work:1,name:"편지",desc:"따뜻한 피아노",bpm:72,beats:4,voice:"piano",pad:0.018,arp:0.012,order:["A","B"],sec:{A:{ch:[[48,52,55],[45,48,52],[41,45,48],[43,47,50],[48,52,55],[40,43,47],[41,45,48],[43,47,50]],mel:[[[72,1],[76,1],[79,2]],[[76,1],[72,1],[69,2]],[[72,1],[77,1],[81,1],[77,1]],[[74,1.5],[71,0.5],[67,2]],[[76,1],[79,1],[84,1.5],[83,0.5]],[[79,1],[76,1],[71,2]],[[77,1],[76,1],[72,1],[69,1]],[[71,1],[74,1],[67,2]]]},B:{ch:[[41,45,48],[43,47,50],[40,43,47],[45,48,52],[38,41,45],[43,47,50],[48,52,55],[48,52,55]],mel:[[[81,1.5],[79,0.5],[77,2]],[[79,1],[74,1],[71,2]],[[79,1],[76,1],[83,2]],[[81,3],[N,1]],[[77,1],[74,1],[69,1],[72,1]],[[74,1],[71,1],[79,2]],[[76,1.5],[74,0.5],[72,2]],[[72,3],[N,1]]]}}},
+  tension:{work:1,name:"긴장",desc:"조여 오는 피아노",bpm:92,beats:4,voice:"piano",pad:0.02,arp:0.014,order:["A","A"],sec:{A:{ch:[[50,53,57],[46,50,53],[43,46,50],[45,49,52],[50,53,57],[46,50,53],[43,46,50],[45,49,52]],mel:[[[74,0.5],[74,0.5],[77,1],[74,0.5],[72,0.5],[69,1]],[[70,1],[74,1],[77,2]],[[70,0.5],[70,0.5],[74,1],[70,0.5],[69,0.5],[67,1]],[[69,1],[73,1],[76,2]],[[77,0.5],[77,0.5],[81,1],[77,0.5],[76,0.5],[74,1]],[[74,1],[77,1],[82,2]],[[79,1],[74,1],[70,1],[67,1]],[[73,2],[69,1],[N,1]]]}}},
+  hope:{work:1,name:"흐린 날의 희망",desc:"쓸쓸하다 밝아지는 피아노",bpm:66,beats:4,voice:"piano",pad:0.02,arp:0.01,order:["A","B"],sec:{A:{ch:[[45,48,52],[41,45,48],[48,52,55],[43,47,50],[45,48,52],[41,45,48],[43,47,50],[40,44,47]],mel:[[[76,2],[72,1],[71,1]],[[72,1.5],[69,0.5],[65,2]],[[67,1],[72,1],[76,1],[79,1]],[[74,3],[N,1]],[[72,1],[76,1],[81,2]],[[81,1],[77,1],[72,2]],[[74,1],[71,1],[67,1],[74,1]],[[71,2],[68,2]]]},B:{ch:[[41,45,48],[43,47,50],[40,43,47],[45,48,52],[41,45,48],[43,47,50],[48,52,55],[48,52,55]],mel:[[[77,1],[81,1],[84,2]],[[83,1.5],[81,0.5],[79,2]],[[79,1],[76,1],[71,2]],[[72,3],[N,1]],[[72,1],[77,1],[81,1],[77,1]],[[79,1],[74,1],[71,1],[74,1]],[[76,2],[79,2]],[[72,3],[N,1]]]}}},
+  resolve:{work:1,name:"다시 일어서기",desc:"힘을 내는 피리 행진",bpm:100,beats:4,voice:"flute",pad:0.016,arp:0.012,drums:true,order:["A","A"],sec:{A:{ch:[[50,54,57],[43,47,50],[47,50,54],[45,49,52],[50,54,57],[43,47,50],[45,49,52],[50,54,57]],mel:[[[74,1],[78,1],[81,1.5],[78,0.5]],[[79,1],[74,1],[71,2]],[[74,1],[78,1],[83,2]],[[81,3],[N,1]],[[78,0.5],[79,0.5],[81,1],[86,2]],[[83,1],[79,1],[74,2]],[[76,1],[81,1],[85,1],[81,1]],[[86,3],[N,1]]]}}},
+  clock:{work:1,name:"같은 하루",desc:"제자리를 도는 오르골 왈츠",bpm:112,beats:3,voice:"box",waltz:true,pad:0.02,arp:0,order:["A","B"],sec:{A:{ch:[[48,64,67],[48,64,67],[41,65,69],[48,64,67],[48,64,67],[45,64,69],[43,62,67],[48,64,67]],mel:[[[72,1],[76,1],[79,1]],[[84,2],[79,1]],[[81,1],[77,1],[72,1]],[[76,2],[N,1]],[[72,1],[76,1],[79,1]],[[81,2],[76,1]],[[79,1],[74,1],[71,1]],[[72,2],[N,1]]]},B:{ch:[[41,65,69],[48,64,67],[43,62,67],[48,64,67],[45,64,69],[41,65,69],[43,62,67],[48,64,67]],mel:[[[77,1],[81,1],[84,1]],[[84,2],[79,1]],[[79,1],[83,1],[86,1]],[[84,2],[N,1]],[[81,1],[76,1],[72,1]],[[77,2],[72,1]],[[74,1],[79,1],[71,1]],[[72,2],[N,1]]]}}}};
 const BGM={ctx:null,on:false,timer:0,bar:0,
   start(){if(!this.out){const C=window.AudioContext||window.webkitAudioContext;if(!C&&!this.ctx)return false;const c=this.ctx=this.ctx||new C();
       this.out=c.createGain();this.out.gain.value=0;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;
@@ -684,7 +701,7 @@ const BGM={ctx:null,on:false,timer:0,bar:0,
       rv.buffer=ir;const wet=c.createGain();wet.gain.value=.45;this.bus=c.createGain();
       this.bus.connect(lp);lp.connect(this.out);this.bus.connect(rv);rv.connect(wet);wet.connect(this.out);this.out.connect(c.destination);}
     this.ctx.resume();this.on=true;this.out.gain.cancelScheduledValues(this.ctx.currentTime);this.out.gain.setTargetAtTime(this.ducked?0:.5,this.ctx.currentTime,.8);
-    this.next=this.ctx.currentTime+.1;this.tick();return true;},
+    this.next=this.ctx.currentTime+.1;clearTimeout(this.timer);this.tick();return true;},
   duck(d){this.ducked=d;if(!this.ctx||!this.on)return;const t=this.ctx.currentTime;this.out.gain.cancelScheduledValues(t);this.out.gain.setTargetAtTime(d?0:.5,t,d?.25:.8);},
   stop(){if(!this.ctx)return;this.on=false;clearTimeout(this.timer);this.out.gain.setTargetAtTime(0,this.ctx.currentTime,.4);},
   note(f,t,dur,vol,type){const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;
@@ -998,7 +1015,7 @@ if(UKE.useS&&GS.state===2){const c=BGM.ctx;let best=null,bd=99;for(const k in GS
   const ku=e=>{if(KM[e.key])keys[KM[e.key]]=false;if(e.key==='Shift')keys.run=false;};
   const bg=document.getElementById('bgm');const setB=()=>{bg.setAttribute('aria-pressed',BGM.on);bg.textContent=BGM.on?'♪ '+(BGM_TRACKS[BGM.track]||BGM_TRACKS.dusk).name:'♪ 음악 꺼짐';};
   const mm=document.getElementById('musm');const tr0=store.get('track','dusk');if(BGM_TRACKS[tr0])BGM.track=tr0;
-  const drawM=()=>{mm.innerHTML=Object.entries(BGM_TRACKS).map(([k,t])=>`<button role="menuitemradio" aria-checked="${BGM.on&&BGM.track===k}" data-tr="${k}"><b>${t.name}</b><span>${t.desc}</span></button>`).join('')+`<button role="menuitem" data-tr="off" class="moff">${BGM.on?'음악 끄기':'음악 꺼짐'}</button>`;
+  const drawM=()=>{mm.innerHTML=Object.entries(BGM_TRACKS).filter(([k,t])=>!t.work).map(([k,t])=>`<button role="menuitemradio" aria-checked="${BGM.on&&BGM.track===k}" data-tr="${k}"><b>${t.name}</b><span>${t.desc}</span></button>`).join('')+`<button role="menuitem" data-tr="off" class="moff">${BGM.on?'음악 끄기':'음악 꺼짐'}</button>`;
     mm.querySelectorAll('[data-tr]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.tr;
       if(k==='off'){BGM.stop();store.set('bgm',0);}else{store.set('track',k);store.set('bgm',1);if(BGM.on)BGM.setTrack(k);else{BGM.track=k;BGM.start();}}setB();drawM();mm.hidden=true;});};
   bg.onclick=e=>{e.stopPropagation();mm.hidden=!mm.hidden;if(!mm.hidden)drawM();};
@@ -1253,12 +1270,21 @@ function reader(w){
 }
 
 function go(h){if(location.hash===h)route();else location.hash=h;}
+const WORK_BGM={1:'letter',2:'tension',3:'night',4:'resolve',5:'letter',6:'hope',7:'hope',8:'desert',9:'tension',10:'resolve',11:'hope',12:'dusk',13:'resolve',14:'clock'};
+function workMusic(w){const k=WORK_BGM[w.id]||'dusk',T=BGM_TRACKS[k];let el=document.getElementById('wbgm');
+  if(el)el.remove();el=document.createElement('button');el.id='wbgm';el.className='wbgm';el.type='button';const hb=document.querySelector('.bar .wrap #sm');const ib=document.querySelector('.intro #bk');if(hb){el.classList.add('inbar');hb.before(el);}else if(ib){el.classList.add('inback');ib.after(el);}else document.body.appendChild(el);
+  const draw=()=>{const on=BGM.on&&BGM.track===k;el.setAttribute('aria-pressed',on);el.title=on?'이 작품의 음악 끄기':'이 작품의 음악 듣기';el.innerHTML=el.classList.contains('inback')?(on?`<i>♪</i><span><b>${T.name}</b></span><em>끄기</em>`:`<i>♪</i><span>이 작품의 음악 듣기</span>`):el.classList.contains('inbar')?(on?`<i>♪</i><span>${T.name}</span>`:`<i>♪</i><span>음악 켜기</span>`):(on?`<i>♪</i><span>이 작품의 음악 · <b>${T.name}</b></span><em>끄기</em>`:`<i>♪</i><span>이 작품의 음악 듣기</span>`);};
+  const play=()=>{if(BGM.on&&BGM.track===k)return;if(BGM.on)BGM.setTrack(k);else{BGM.track=k;BGM.start();}};
+  el.onclick=()=>{if(BGM.on&&BGM.track===k){BGM.stop();store.set('bgm',0);}else{store.set('bgm',1);play();if(BGM.ctx)BGM.ctx.resume();}draw();};
+  if(store.get('bgm',1)!==0){play();if(!BGM.ctx||BGM.ctx.state!=='running'){const g=e=>{if(e.target.closest&&e.target.closest('#wbgm'))return;removeEventListener('pointerdown',g,true);removeEventListener('keydown',g,true);if(store.get('bgm',1)!==0&&document.getElementById('wbgm')){if(BGM.ctx)BGM.ctx.resume();play();}draw();};addEventListener('pointerdown',g,true);addEventListener('keydown',g,true);}}
+  draw();}
 function route(){
   if(cleanup){cleanup();cleanup=null;}
   const m=/^#([wr])(\d+)$/.exec(location.hash);const w=m&&W.find(x=>x.id===+m[2]);
+  if(!w){const wb=document.getElementById('wbgm');if(wb)wb.remove();if(BGM.on&&BGM_TRACKS[BGM.track]&&BGM_TRACKS[BGM.track].work)BGM.stop();}
   if(location.hash==='#list'){shelf();scrollTo(0,0);return;}
   if(!w){townPage();return;}
-  m[1]==='w'?intro(w):reader(w);
+  m[1]==='w'?intro(w):reader(w);workMusic(w);
 }
 addEventListener('hashchange',route);
 let lastWide=matchMedia('(min-width:900px)').matches;
