@@ -797,19 +797,30 @@ function townPage(){
   const oth=document.getElementById('oth'),OT={};let lastSent=0,sentStill=false;
   const COLK=COLS.map(c=>c[0]);
   const sendMe=(force)=>{if(!PR.room)return;const now=Date.now();if(!force&&now-lastSent<160)return;lastSent=now;
-    PR.room.presence({at:'map',x:Math.round(P.x),y:Math.round(P.y),d:dir,f:P.face,c:myColor(),n:myNick().slice(0,12),m:P.moving?1:0,a:act.k==='wave'?act.g:(act.k||''),t:act.t||0}).catch(()=>{});};
+    PR.room.presence({at:'map',x:Math.round(P.x),y:Math.round(P.y),d:dir,f:P.face,c:myColor(),n:myNick().slice(0,12),m:P.moving?1:0,a:act.k==='wave'?act.g:(act.k||''),t:act.t||0,s:act.s||0}).catch(()=>{});};
   window.__sendMe=sendMe;
   window.__syncOthers=()=>{if(!document.body.contains(oth))return;const live=new Set();
     for(const p of PR.peers){if(p.kind!=='viewer'||p.isMe)continue;const q=p.presence||{};if(q.at!=='map'||typeof q.x!=='number'||typeof q.y!=='number')continue;
       const x=Math.max(0,Math.min(IW,q.x)),y=Math.max(0,Math.min(IH,q.y));live.add(p.peer);let o=OT[p.peer];
-      if(!o){const el=document.createElement('div');el.className='me other';el.innerHTML='<i class="sh"></i><img class="inst" src="uke.png" alt="" draggable="false"><img class="body" alt="" draggable="false"><em></em>';oth.appendChild(el);o=OT[p.peer]={el,img:el.querySelector('img.body'),nm:el.querySelector('em'),x,y};}
+      if(!o){const el=document.createElement('div');el.className='me other';el.innerHTML='<i class="sh"></i><img class="inst" src="uke.png" alt="" draggable="false"><img class="body" alt="" draggable="false"><em></em>';oth.appendChild(el);o=OT[p.peer]={el,img:el.querySelector('img.body'),nm:el.querySelector('em'),x,y,lw:q.t||0,lp:q.t||0};}
       o.tx=x;o.ty=y;o.m=q.m===1;const d=['front','side','back'].includes(q.d)?q.d:'front',c=COLK.includes(q.c)?q.c:'brown';
       o.d=d;o.c=c;o.f=q.f;
       o.nm.textContent=typeof q.n==='string'&&q.n?q.n.slice(0,12):'이웃';
       const ak=['wave','bow','sit','play'].includes(q.a)?q.a:'';o.ak=ak;o.el.classList.toggle('sit',ak==='sit');o.el.classList.toggle('play',ak==='play');o.play=ak==='play';
-      if((ak==='wave'||ak==='bow')&&q.t&&q.t!==o.lw){o.lw=q.t;o.gT=performance.now()+1600;o.gP=ak;}}
-    for(const k in OT)if(!live.has(k)){OT[k].el.remove();delete OT[k];}};
-  const moveOthers=()=>{for(const k in OT){const o=OT[k];o.x+=(o.tx-o.x)*.18;o.y+=(o.ty-o.y)*.18;const mv=Math.hypot(o.tx-o.x,o.ty-o.y)>1;
+      if((ak==='wave'||ak==='bow')&&q.t&&q.t!==o.lw){o.lw=q.t;o.gT=performance.now()+1600;o.gP=ak;try{greetSfx(ak,peerVol(o));}catch(e){}}
+      if(ak==='play'&&q.t&&q.t!==o.lp){o.lp=q.t;try{peerPlay(o,+q.s||0);}catch(e){}}else if(ak!=='play'&&o.pg){try{peerStop(o);}catch(e){}}}
+    for(const k in OT)if(!live.has(k)){try{peerStop(OT[k]);}catch(e){}OT[k].el.remove();delete OT[k];}};
+  // 다른 사람의 인사·연주 소리: 가까울수록 크게
+  const peerVol=o=>Math.max(.18,Math.min(1,1-Math.hypot((o.tx??o.x)-P.x,(o.ty??o.y)-P.y)/1100));
+  const peerStop=o=>{if(!o.pg)return;const g=o.pg;o.pg=null;try{const t=BGM.ctx.currentTime;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.15);setTimeout(()=>g.disconnect(),900);}catch(e){}};
+  const peerPlay=(o,si)=>{const c=BGM.ctx;if(!c||c.state!=='running')return;peerStop(o);const S=UKE_SONGS[si%UKE_SONGS.length];if(!S)return;const beat=60/S.bpm;
+    const g=c.createGain();g.gain.value=.7*peerVol(o);g.connect(c.destination);o.pg=g;
+    const base=c.currentTime+.1;
+    for(let i=0;i<S.ch.length;i++){const t0=base+i*beat*S.beats;if(t0+beat*S.beats<c.currentTime)continue;const chs=Array.isArray(S.ch[i][0])?S.ch[i]:[S.ch[i],S.ch[i]],cA=k=>chs[k<S.beats/2?0:1];const ord=[0,2,3,2];
+      const at=(m,t,v,d)=>{if(t>=c.currentTime)pluckAt(m,t,v,d,g);};at(cA(0)[0]+12,t0,.14);for(let k=2;k<S.beats*2;k+=2)at(cA(k/2)[ord[(k/2)%4]]+12,t0+k*beat/2,.08);
+      let off=0;for(const [m,d] of S.mel[i]){if(m!=null)at(m,t0+off*beat,.32,Math.max(.12,d*beat-.03));off+=d;}}
+    const endMs=(base+S.ch.length*beat*S.beats-c.currentTime)*1000+600;setTimeout(()=>{if(o.pg===g)peerStop(o);},Math.max(0,endMs));};
+  const moveOthers=()=>{for(const k in OT){const o=OT[k];if(o.pg&&BGM.ctx&&(o._vt=(o._vt||0)+1)%15===0)o.pg.gain.setTargetAtTime(.7*peerVol(o),BGM.ctx.currentTime,.3);o.x+=(o.tx-o.x)*.18;o.y+=(o.ty-o.y)*.18;const mv=Math.hypot(o.tx-o.x,o.ty-o.y)>1;
     o.el.style.cssText=pc(o.x,o.y)+`;--s:${(.82+.32*o.y/IH).toFixed(3)}`;o.el.classList.toggle('walk',mv&&!reduce);
     const pose=poseOf(o.d||'front',(o.ak==='sit'||o.ak==='play')?o.ak:'',o.gT>performance.now()?o.gP:'');setSprite(o.img,pose,o.c||'brown');o.el.classList.toggle('flip',!!SIDEP[pose]&&o.f>0);o.el.classList.toggle('back',pose==='back');o.el.classList.toggle('side',!!SIDEP[pose]);
     if(o.play&&!reduce&&Math.random()<.03)noteFx(o.x,o.y);}};
@@ -844,9 +855,9 @@ function townPage(){
   const ksBuf={};
   const GTR={E2:40,A2:45,D3:50,G3:55,B3:59,E4:64,A4:69,D5:74,G5:79,A5:81},GS={buf:{},state:0};
   const loadGtr=()=>{if(GS.state)return GS.p;GS.state=1;const c=BGM.ctx;GS.p=Promise.all(Object.entries(GTR).map(([n,m])=>fetch('gtr/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(a=>new Promise((ok,no)=>c.decodeAudioData(a,ok,no))).then(b=>{GS.buf[m]=b;}).catch(()=>{}))).then(()=>{GS.state=Object.keys(GS.buf).length>3?2:3;});return GS.p;};
-  const pluckAt=(m,t,vol,dur)=>{ // 오르골 소리: 정확한 음높이의 사인파 + 약한 배음, 빠른 감쇠
+  const pluckAt=(m,t,vol,dur,outN)=>{ // 오르골 소리: 정확한 음높이의 사인파 + 약한 배음, 빠른 감쇠
     const c=BGM.ctx,f=440*Math.pow(2,(m-69)/12),mel=vol>=.3,peak=mel?.34:vol*.5,end=t+(dur?Math.min(1.5,dur+.18):(mel?1.4:.9));
-    const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+.004);g.gain.exponentialRampToValueAtTime(peak*.35,t+.22);g.gain.exponentialRampToValueAtTime(.0004,end);g.connect(UKE.g);
+    const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+.004);g.gain.exponentialRampToValueAtTime(peak*.35,t+.22);g.gain.exponentialRampToValueAtTime(.0004,end);g.connect(outN||UKE.g);
     for(const [mul,a] of [[1,1],[2,.22],[3,.05]]){if(f*mul>12000)continue;const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.value=f*mul;og.gain.value=a;o.connect(og);og.connect(g);o.start(t);o.stop(end+.05);}
     if(false){ // (이전 기타·현 소리는 쓰지 않음)
 if(UKE.useS&&GS.state===2){const c=BGM.ctx;let best=null,bd=99;for(const k in GS.buf){const d=Math.abs(m-k);if(d<bd){bd=d;best=+k;}}const s=c.createBufferSource(),g=c.createGain();s.buffer=GS.buf[best];s.playbackRate.value=Math.pow(2,(m-best)/12);const v=vol>=.3?vol*1.3:vol*.75;g.gain.setValueAtTime(v,t);if(dur)g.gain.setTargetAtTime(0,t+dur,.045);else g.gain.setTargetAtTime(0,t+.38,.16);s.connect(g);g.connect(UKE.g);s.start(t,.024);s.stop(t+2.6);return;}
@@ -864,10 +875,10 @@ if(UKE.useS&&GS.state===2){const c=BGM.ctx;let best=null,bd=99;for(const k in GS
       let off=0;for(const [m,d] of S.mel[i]){if(m!=null){const tt=t0+off*beat;pluckAt(m,tt,.32,Math.max(.12,d*beat-.03));UKE.pending.push(setTimeout(()=>{if(act.k==='play')noteFx(P.x,P.y);},Math.max(0,(tt-c.currentTime)*1000)));}off+=d;}
       UKE.next+=beat*S.beats;UKE.bar++;if(UKE.bar>=S.ch.length){UKE.bar=0;const left=Math.max(0,(UKE.next-c.currentTime)*1000)+400;UKE.timer=setTimeout(()=>{if(act.k==='play'){stopAct();bubble(me,'한 곡 끝!',1400);}},left);return;}}
     UKE.timer=setTimeout(ukeTick,300);};
-  const ukeStart=async()=>{const c=ukeCtx();if(!c)return;UKE.useS=false;BGM.duck(true);UKE.g.gain.cancelScheduledValues(c.currentTime);UKE.g.gain.setValueAtTime(.9,c.currentTime);UKE.bar=0;UKE.next=c.currentTime+.15;clearTimeout(UKE.timer);let ns=UKE.song;if(UKE_SONGS.length>1)while(ns===UKE.last)ns=Math.random()*UKE_SONGS.length|0;UKE.song=ns;UKE.last=ns;bubble(me,'♪ '+UKE_SONGS[ns].name,2200);ukeTick();};
+  const ukeStart=async()=>{const c=ukeCtx();if(!c)return;UKE.useS=false;BGM.duck(true);UKE.g.gain.cancelScheduledValues(c.currentTime);UKE.g.gain.setValueAtTime(.9,c.currentTime);UKE.bar=0;UKE.next=c.currentTime+.15;clearTimeout(UKE.timer);let ns=UKE.song;if(UKE_SONGS.length>1)while(ns===UKE.last)ns=Math.random()*UKE_SONGS.length|0;UKE.song=ns;UKE.last=ns;act.s=ns;sendMe(true);bubble(me,'♪ '+UKE_SONGS[ns].name,2200);ukeTick();};
   const ukeStop=()=>{clearTimeout(UKE.timer);UKE.pending.forEach(clearTimeout);UKE.pending=[];if(UKE.g&&BGM.ctx){const t=BGM.ctx.currentTime;UKE.g.gain.cancelScheduledValues(t);UKE.g.gain.setTargetAtTime(0,t,.12);}BGM.duck(false);};
-  const greetSfx=kind=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{if(!BGM.ctx)BGM.ctx=new C();const c=BGM.ctx;c.resume();const t0=c.currentTime+.02;
-    const out=c.createGain();out.gain.value=.22;out.connect(c.destination);
+  const greetSfx=(kind,vv=1)=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{if(!BGM.ctx)BGM.ctx=new C();const c=BGM.ctx;c.resume();const t0=c.currentTime+.02;
+    if(c.state!=='running'&&vv<1)return;const out=c.createGain();out.gain.value=.22*vv;out.connect(c.destination);
     const seq=kind==='bow'?[[1568,1318,.0,.11],[1318,1046,.1,.11],[1046,1318,.2,.2]]:[[880,1320,0,.09],[1175,1760,.11,.14]];
     for(const [f1,f2,dt,dur] of seq){const t=t0+dt;for(const [ty,mul,vv] of [['sine',1,1],['triangle',2,.25]]){const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f1*mul,t);o.frequency.exponentialRampToValueAtTime(f2*mul,t+dur*.7);
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vv,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+dur+.12);o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.15);}}}catch(e){}};
