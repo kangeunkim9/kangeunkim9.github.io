@@ -1133,12 +1133,16 @@ function openMail(){
   w.querySelector('#mbf').onsubmit=e=>{e.preventDefault();const v=t.value.trim();
     if(v.length<2){m.textContent='한두 마디라도 적어 주세요.';return;}
     if(!CM.db||!CM.uid){m.textContent='지금은 우체통을 열 수 없어요. 로그인한 상태에서 다시 시도해 주세요.';return;}
-    const btn=w.querySelector('button[type=submit]');btn.disabled=true;m.textContent='편지를 넣는 중…';
-    CM.q=CM.q.then(async()=>{const ref=CM.db.doc('mail/'+CM.uid);const d=await ref.get();const cur=d.exists?d.data():{};
-      const list=(Array.isArray(cur.list)?cur.list.map(x=>({txt:String(x.txt||''),at:+x.at||0})):[]);list.push({txt:v.slice(0,400),at:Date.now()});
-      await ref.set({nick:myNick()||'',list:list.slice(-20)});}).then(()=>{t.value='';m.textContent='편지가 우체통에 들어갔어요!';btn.disabled=false;show();
-      const mb=document.getElementById('mbox');if(mb){mb.classList.add('new');setTimeout(()=>mb.classList.remove('new'),3200);}})
-      .catch(()=>{m.textContent='편지를 넣지 못했어요. 잠시 뒤에 다시 해 주세요.';btn.disabled=false;});};
+    // 바로 보여 주고(낙관적), 저장은 뒤에서 따로 한다
+    const at=Date.now(),txt=v.slice(0,400);t.value='';m.textContent='편지가 우체통에 들어갔어요!';
+    const card=document.createElement('article');card.innerHTML=`<b>${esc(myNick()||'나')} (나) · 방금</b>`;card.appendChild(document.createTextNode(txt));
+    const h4=L.querySelector('h4');if(h4)h4.after(card);else L.prepend(card);const emp=L.querySelector(':scope > p');if(emp)emp.remove();
+    const mb=document.getElementById('mbox');if(mb){mb.classList.add('new');setTimeout(()=>mb.classList.remove('new'),3200);}
+    window.__MQ=(window.__MQ||Promise.resolve()).then(()=>Promise.race([(async()=>{const ref=CM.db.doc('mail/'+CM.uid);const d=await ref.get();const cur=d.exists?d.data():{};
+      const list=(Array.isArray(cur.list)?cur.list.map(x=>({txt:String(x.txt||''),at:+x.at||0})):[]);list.push({txt,at});
+      await ref.set({nick:myNick()||'',list:list.slice(-20)});})(),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),12000))]))
+      .then(()=>{if(document.body.contains(L))show();})
+      .catch(()=>{card.remove();if(document.body.contains(m)){m.textContent='편지를 넣지 못했어요. 다시 넣어 주세요.';if(!t.value)t.value=txt;}});};
 }
 function saveMine(mut){ // 내 문서 하나만, 한 번에 하나씩 씀
   CM.q=CM.q.then(async()=>{const cur=CM.notes[CM.uid]||{};const next={nick:cur.nick||store.get('nick',''),color:cur.color||store.get('color','brown'),items:Array.isArray(cur.items)?cur.items.map(x=>({...x})):[]};
