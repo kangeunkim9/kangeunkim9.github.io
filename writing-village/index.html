@@ -1281,11 +1281,12 @@ const WORK_BGM={1:'letter',2:'tension',3:'night',4:'resolve',5:'letter',6:'hope'
 // 본문 배경음악: 고른 실제 음원(music/mN.mp3)이 있으면 그것을, 없으면 직접 만든 곡을 튼다
 const WORK_MOOD={1:1,5:1,2:2,9:2,6:3,7:3,11:3,4:4,12:4,13:4,8:5,10:5,3:6,14:7};
 const MOOD_FILE={1:'music/m1.mp3',2:'music/m2.mp3',5:'music/m5.mp3'};
+const WORK_FILE={9:'music/w9.mp3'};
 const MOOD_NAME={1:'따뜻한 피아노',2:'긴장',3:'쓸쓸하지만 희망',4:'다시 일어서기',5:'시대극의 애수',6:'도시의 밤',7:'반복되는 하루'};
 let WA=null;
 const waFade=(a,to,ms,then)=>{if(!a)return;clearInterval(a._f);const from=a.volume,t0=performance.now();a._f=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(a._f);if(then)then();}},40);};
 function stopWorkAudio(){if(WA){const a=WA;WA=null;waFade(a,0,700,()=>{a.pause();a.src='';});}}
-function workMusic(w){const mood=WORK_MOOD[w.id],file=MOOD_FILE[mood];if(!file){stopWorkAudio();return workSynth(w);}
+function workMusic(w){const mood=WORK_MOOD[w.id],file=WORK_FILE[w.id]||MOOD_FILE[mood];if(!file){stopWorkAudio();return workSynth(w);}
   if(BGM.on)BGM.stop();
   let el=document.getElementById('wbgm');if(el)el.remove();el=document.createElement('button');el.id='wbgm';el.className='wbgm inbar';el.type='button';
   const hb=document.querySelector('.bar .wrap #sm');if(hb)hb.before(el);else{el.classList.remove('inbar');document.body.appendChild(el);}
