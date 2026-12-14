@@ -978,7 +978,7 @@ if(UKE.useS&&GS.state===2){const c=BGM.ctx;let best=null,bd=99;for(const k in GS
   const puff=(x,y,big)=>{if(reduce)return;const d=document.createElement('i');d.className='dust'+(big?' big':'');d.style.cssText=pc(x+(Math.random()*6-3),y+(Math.random()*3));fx.appendChild(d);setTimeout(()=>d.remove(),700);};
   const drawPath=()=>{if(!path.length){pl.setAttribute('points','');tgt.hidden=true;return;}pl.setAttribute('points',[[P.x,P.y],...path].map(p=>p[0].toFixed(0)+','+p[1].toFixed(0)).join(' '));const e=path[path.length-1];tgt.style.cssText=pc(e[0],e[1]);tgt.hidden=false;};
   const tgt=document.getElementById('tgt');
-  const step=t=>{const dt=Math.min(50,t-(last||t));last=t;const run=keys.run;const top=(run?.2:.11);let ix=0,iy=0;
+  let stuckT=0;const step=t=>{const dt=Math.min(50,t-(last||t));last=t;const run=keys.run;const top=(run?.2:.11);let ix=0,iy=0;
     if(keys.l)ix-=1;if(keys.r)ix+=1;if(keys.u)iy-=1;if(keys.d)iy+=1;
     let want={x:0,y:0};
     if(ix||iy){path=[];goal=null;if(GUIDE)stopGuide();const n=Math.hypot(ix,iy);want={x:ix/n*top,y:iy/n*top*.8};}
@@ -987,10 +987,11 @@ if(UKE.useS&&GS.state===2){const c=BGM.ctx;let best=null,bd=99;for(const k in GS
       else{const slow=path.length===1?Math.min(1,dist/40)*.75+.25:1;const sp2=top*1.15*slow;want={x:vx/dist*sp2,y:vy/dist*sp2};}}
     const k=1-Math.pow(1-(want.x||want.y?.22:.3),dt/16);V.x+=(want.x-V.x)*k;V.y+=(want.y-V.y)*k;
     if(!want.x&&!want.y&&Math.hypot(V.x,V.y)<.012){V.x=0;V.y=0;}
+    if(!want.x&&!want.y&&!path.length&&fireBlock(P.x,P.y)){stuckT=(stuckT||t);if(t-stuckT>400){stuckT=0;let best=null;for(let r=10;r<=200&&!best;r+=8)for(let a=0;a<24;a++){const tx=P.x+Math.cos(a/24*6.283)*r,ty=P.y+Math.sin(a/24*6.283)*r*.8;if(walkable(tx,ty)){best=[tx,ty];break;}}if(best){P.x=best[0];P.y=best[1];puff(P.x,P.y,true);}}}else stuckT=0;
     let dx=V.x*dt,dy=V.y*dt;
     P.moving=Math.hypot(dx,dy)>.05;
     if(P.moving){if(Math.abs(dx)>.02)P.face=dx<0?-1:1;dir=Math.abs(dx)>=Math.abs(dy)*0.9?'side':(dy<0?'back':'front');
-      if(walkable(P.x+dx,P.y+dy)){P.x+=dx;P.y+=dy;}else if(walkable(P.x+dx,P.y)){P.x+=dx;V.y=0;}else if(walkable(P.x,P.y+dy)){P.y+=dy;V.x=0;}
+      if(!walkable(P.x,P.y)||walkable(P.x+dx,P.y+dy)){P.x+=dx;P.y+=dy;}else if(walkable(P.x+dx,P.y)){P.x+=dx;V.y=0;}else if(walkable(P.x,P.y+dy)){P.y+=dy;V.x=0;}
       else if(path.length){P.x+=dx;P.y+=dy;}else{V.x=0;V.y=0;}
       const moved=Math.hypot(dx,dy);const stride=run?30:22;phase+=moved/stride*Math.PI;strideAcc+=moved;
       if(strideAcc>stride){strideAcc=0;puff(P.x,P.y+2,run);if(BGM.on)BGM.step&&BGM.step(run);}
