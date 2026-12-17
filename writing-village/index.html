@@ -10,12 +10,12 @@
 <script src="fbshim.js"></script>
 </head><body>
 <title>2차 창작 작품집</title>
-<meta name="claude:search" content="수업에서 쓴 2차 창작 작품 열네 편을 익명으로 모은 작품집. 소개, 작품 카드, 원작별 목록, 만약에 질문들, 첫 화면인 작품 마을을 캐릭터로 걸어 다니며 건물마다 들어 있는 작품을 찾고, 별명으로 작품마다 댓글을 남기며, 원작 정보 카드와 함께 작품마다 창작 의도를 먼저 본 뒤, 휴대폰에서는 웹소설처럼 세로로, 컴퓨터에서는 전자책처럼 두 쪽씩 넘기며 읽는다. 팬픽션 모음집, 학생 작품집, 전자책 리더.">
+<meta name="claude:search" content="수업에서 쓴 2차 창작 작품 열다섯 편을 익명으로 모은 작품집. 소개, 작품 카드, 원작별 목록, 만약에 질문들, 첫 화면인 작품 마을을 캐릭터로 걸어 다니며 건물마다 들어 있는 작품을 찾고, 별명으로 작품마다 댓글을 남기며, 원작 정보 카드와 함께 작품마다 창작 의도를 먼저 본 뒤, 휴대폰에서는 웹소설처럼 세로로, 컴퓨터에서는 전자책처럼 두 쪽씩 넘기며 읽는다. 팬픽션 모음집, 학생 작품집, 전자책 리더.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* VOICE everyday: 같은 반 친구들 작품을 돌려 읽는 작은 문집
-   IDEA 서가에 꽂힌 얇은 책 열네 권. 고르면 앞날개(창작 의도)를 먼저 펼치고, 본문은 휴대폰에선 웹소설, 컴퓨터에선 펼친 책
+   IDEA 서가에 꽂힌 얇은 책 열다섯 권. 고르면 앞날개(창작 의도)를 먼저 펼치고, 본문은 휴대폰에선 웹소설, 컴퓨터에선 펼친 책
    PICTURE 첫 화면 서가: 원작별 색 띠를 두른 책등 카드가 줄지어 선 목록
    COLOUR 종이 흰색 #fbfaf7, 먹색 #1d1c19, 표지 색 띠는 원작 갈래별(소설·각본·편지), 강조 #b4442c
    TYPE Gowun Batang(제목·본문) + Noto Sans KR(UI)
@@ -594,7 +594,7 @@ function shelf(){
     <button data-j="s-about">소개</button><button data-j="s-works">작품 ${W.length}편</button><button data-j="s-med">원작별</button><button data-j="s-if">만약에 질문들</button><button id="tw2">← 작품 마을</button></span></div></nav>
    <header class="hero"><div class="wrap"><div>
      <span class="kick">창의적글쓰기 2026-2 · 2차 창작 상호 열람</span>
-     <h1>‘만약에’로 시작한<br>열네 편의 이야기</h1>
+     <h1>‘만약에’로 시작한<br>열다섯 편의 이야기</h1>
      <p class="lead">원작을 보며 아쉬웠던 지점에 물음표를 붙이고, 그 질문을 따라 새로 써 본 작품들입니다. 상호 열람에 동의한 친구들의 글만 모았고, 작가 이름은 가렸어요.</p>
      <div class="acts"><button class="btn warm" data-j="s-works">작품 고르기</button><button class="btn ghost" id="tw">마을로 돌아가기</button><button class="btn ghost" id="rand">아무 작품이나 읽기</button></div>
      <div class="stats"><div><b>${W.length}편</b><span>열람 동의 작품</span></div><div><b>${new Set(W.map(w=>w.orig)).size}개</b><span>서로 다른 원작</span></div><div><b>${new Set(W.map(w=>w.form)).size}가지</b><span>형식</span></div><div><b>익명</b><span>열람 전용</span></div></div>
@@ -635,7 +635,7 @@ function shelf(){
 /* ---------- 작품 마을 (배경 그림 + 걷기) ---------- */
 const IW=1672,IH=941;
 // l: 번호 표시 위치, d: 건물 앞(서면 들어갈 수 있는 자리)
-const SPOT={4:{l:[292,82],d:[285,232]},12:{l:[515,48],d:[470,195]},6:{l:[1420,40],d:[1395,182]},13:{l:[1110,150],d:[1095,338]},10:{l:[1505,215],d:[1455,362]},2:{l:[1272,368],d:[1240,500]},8:{l:[1530,415],d:[1300,560]},11:{l:[1150,602],d:[1110,790]},1:{l:[160,400],d:[268,590]},3:{l:[345,345],d:[350,545]},5:{l:[525,415],d:[525,585]},7:{l:[285,575],d:[425,625]},9:{l:[680,512],d:[690,750]},14:{l:[525,665],d:[600,840]}};
+const SPOT={4:{l:[292,82],d:[285,232]},12:{l:[515,48],d:[470,195]},6:{l:[1420,40],d:[1395,182]},13:{l:[1110,150],d:[1095,338]},10:{l:[1505,215],d:[1455,362]},2:{l:[1272,368],d:[1240,500]},8:{l:[1530,415],d:[1300,560]},11:{l:[1150,602],d:[1110,790]},1:{l:[160,400],d:[268,590]},3:{l:[345,345],d:[350,545]},5:{l:[525,415],d:[525,585]},7:{l:[285,575],d:[425,625]},9:{l:[680,512],d:[690,750]},14:{l:[525,665],d:[600,840]},15:{l:[1384,628],d:[1352,812]}};
 const DISTRICTS=[['영화','영화 거리','바닷가와 눈 덮인 언덕 사이, 스크린 밖으로 걸어 나온 이야기들'],['드라마','드라마 골목','학교와 한옥, 기차역까지, 회차 사이에 숨은 장면을 채운 집들'],['웹툰','웹툰 모퉁이','강 건너 언덕, 칸과 칸 사이를 다시 그린 두 채'],['게임','게임 사막','모래언덕 너머, 정해진 루트를 벗어난 학교']];
 const SIGNS=[['웹툰 모퉁이',650,195],['게임 사막',1180,95],['드라마 골목',1265,318],['영화 거리',470,640]];
 const WALK={e:[[850, 500, 265, 150]],h:[[850, 492, 92, 42], [688, 620, 62, 110]],l:[[26, [660, 330], [600, 300], [530, 280], [445, 262]], [26, [445, 262], [380, 250], [330, 225], [245, 218]], [22, [445, 262], [440, 228]], [28, [760, 320], [700, 330], [650, 340]], [30, [900, 320], [930, 270], [980, 215], [1060, 185], [1200, 178], [1320, 182]], [26, [1060, 390], [1100, 355]], [26, [1100, 365], [1200, 370], [1320, 365], [1420, 365]], [30, [1080, 500], [1150, 535], [1235, 560]], [22, [1200, 520], [1262, 500]], [34, [600, 560], [520, 585], [450, 585], [400, 578], [362, 578]], [22, [440, 580], [425, 560]], [22, [400, 600], [395, 680], [372, 770]], [32, [900, 620], [950, 700], [990, 780], [1040, 860], [1110, 910]], [22, [990, 780], [1060, 790], [1135, 782]], [28, [760, 610], [790, 670], [775, 722]], [28, [830, 620], [845, 720], [860, 800], [880, 860]], [22, [775, 722], [740, 780], [690, 810], [620, 830], [575, 832]]]};
@@ -649,7 +649,7 @@ function walkable(x,y){if(x<8||y<8||x>IW-8||y>IH-8)return false;if(fireBlock(x,y
 const CS=8,GW=Math.ceil(IW/CS),GH=Math.ceil(IH/CS);let GRID=null;
 const WATER_B64='AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAPwAAAAAAAAAAAAAAA/8AAAAAAAAAAAAAAD/8AAAAAAAAAAAAAAA//AAAAAAAAAAAAAAAD8AAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAx4AAAAAAAAAAAAAAP/fgAAAAAAAAAAAAAP/x4AAAAAAAAAAAAAP/4AAAAAAAAAAAAAAP/+AAAAAAAAAAAAAAD//gAAAAAAAAAAAAAAfwAAAAAAAAAAAAAAAD8AAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAD8AAAAAAAAAAAAAAAAf8AAAAAAAAAAAAAAAD/wAAAAAAAAAAAAAAAf/eAAAAAAAAAAAAAAD//4AAAAAAAAAAAAAAf//gIAAAAAAAAAAAAD//+f4AAAAAAAAAAAAf/////wAAAAAAAAAAD//////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==';let WATERG=null;
 function isWater(x,y){if(!WATERG){const bin=atob(WATER_B64);WATERG=new Uint8Array(105*59);for(let k=0;k<105*59;k++)WATERG[k]=(bin.charCodeAt(k>>3)>>(7-(k&7)))&1;}const i=Math.floor(x/16),j=Math.floor(y/16);if(i<0||j<0||i>=105||j>=59)return false;return !!WATERG[j*105+i];}
-const NOBLD=[[548,408,598,538],[630,524,736,742],[1120,250,1262,300],[1270,505,1372,600],[250,608,392,640]];
+const NOBLD=[[548,408,598,538],[630,524,736,742],[1120,250,1262,300],[1270,505,1372,600],[250,608,392,640],[1322,690,1425,792]];
 function grid(){if(GRID)return GRID;const bin=atob(GRID_B64);GRID=new Uint8Array(GW*GH);for(let k=0;k<GW*GH;k++)GRID[k]=(bin.charCodeAt(k>>3)>>(7-(k&7)))&1;
   for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=i*CS+CS/2,y=j*CS+CS/2;if(y>=322&&((x-838)/172)**2+((y-392)/82)**2<1&&((x-840)/58)**2+((y-468)/34)**2>=1)GRID[j*GW+i]=1;}
   for(const [x1,y1,x2,y2] of NOBLD)for(let j=Math.floor(y1/CS);j<=Math.floor(y2/CS);j++)for(let i=Math.floor(x1/CS);i<=Math.floor(x2/CS);i++)if(i>=0&&j>=0&&i<GW&&j<GH)GRID[j*GW+i]=0;return GRID;}
@@ -753,7 +753,7 @@ function townPage(){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   app.innerHTML=`<div class="dk tp tfull">
    <section class="htitle" id="htl"><button class="hmin" id="hmin" aria-expanded="true" aria-label="안내 접기">–</button>
-    <div class="hbody"><p class="tkick">창의적글쓰기 2026-2 · 2차 창작 상호 열람</p><h1>열네 편의 <em>‘만약에’</em>가<br>모여 사는 마을</h1><div class="tstats"><span><b>14</b>채</span><span><b>4</b>구역</span><span><b id="tcm">0</b>개의 댓글</span></div><ol class="tsteps"><li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="7"/><path d="M8 34c1-7 6-11 12-11s11 4 12 11"/></svg><div><b>별명과 옷 색 <br class="sbr">정하기</b><span>다른 친구들에게는 별명만 보여요</span></div></li>
+    <div class="hbody"><p class="tkick">창의적글쓰기 2026-2 · 2차 창작 상호 열람</p><h1>열다섯 편의 <em>‘만약에’</em>가<br>모여 사는 마을</h1><div class="tstats"><span><b>15</b>채</span><span><b>4</b>구역</span><span><b id="tcm">0</b>개의 댓글</span></div><ol class="tsteps"><li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="7"/><path d="M8 34c1-7 6-11 12-11s11 4 12 11"/></svg><div><b>별명과 옷 색 <br class="sbr">정하기</b><span>다른 친구들에게는 별명만 보여요</span></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 32c6-2 6-10 14-12s8-10 14-12"/><circle cx="34" cy="8" r="3"/><circle cx="6" cy="32" r="3"/></svg><div><b>길 따라 걷기</b><span class="keys">방향키·WASD로 걷고, Shift로 달리고, Enter로 들어가요</span><span class="tapk">가고 싶은 곳을 누르면 걸어가요</span></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V16l12-9 12 9v18z"/><path d="M16 34v-9h8v9"/></svg><div><b>집 앞에서 <br class="sbr">‘만약에’ 열기</b><span>읽고 나면 댓글로 마음을 남겨요</span></div></li></ol></div>
     <button class="hpill" id="hpill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V11l5-4 5 4v9z"/><path d="M13 20v-6l4-3 4 3v6"/><circle cx="18" cy="5" r="2"/></svg>작품 마을 <span>안내 보기</span></button></section>
@@ -896,7 +896,7 @@ if(UKE.useS&&GS.state===2){const c=BGM.ctx;let best=null,bd=99;for(const k in GS
   const sparkle=id=>{if(reduce)return;const sp=SPOT[id];if(!sp)return;const bx=BOX[id];const cx=bx?(bx[0]+bx[2])/2:(sp.l[0]+sp.d[0])/2,cy=bx?(bx[1]+bx[3])/2:(sp.l[1]+sp.d[1])/2,rx=bx?(bx[2]-bx[0])/2*.9:95,ry=bx?(bx[3]-bx[1])/2*.9:Math.max(60,Math.abs(sp.d[1]-sp.l[1])/2+20);
     const gl=document.createElement('i');gl.className='bglow';gl.style.cssText=pc(cx,cy)+`;width:${(rx*2.4/IW*100).toFixed(2)}%;height:${(ry*2.4/IH*100).toFixed(2)}%`;fx.appendChild(gl);setTimeout(()=>gl.remove(),1400);
     for(let i=0;i<16;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random());const st2=document.createElement('i');st2.className='twk';st2.style.cssText=pc(cx+Math.cos(a)*rx*r,cy+Math.sin(a)*ry*r)+`;animation-delay:${(Math.random()*.6).toFixed(2)}s;--z:${(.6+Math.random()*.9).toFixed(2)}`;fx.appendChild(st2);setTimeout(()=>st2.remove(),1800);}};
-  const BOX={4:[85,20,335,225],12:[380,40,650,180],3:[285,350,410,530],1:[60,410,260,615],5:[445,420,615,580],7:[155,580,415,745],9:[620,520,740,740],14:[385,680,665,860],6:[1280,45,1575,175],13:[966,140,1276,335],10:[1380,220,1636,360],2:[1140,365,1390,495],8:[1280,420,1672,690],11:[1026,610,1330,790]};
+  const BOX={4:[85,20,335,225],12:[380,40,650,180],3:[285,350,410,530],1:[60,410,260,615],5:[445,420,615,580],7:[155,580,415,745],9:[620,520,740,740],14:[385,680,665,860],6:[1280,45,1575,175],13:[966,140,1276,335],10:[1380,220,1636,360],2:[1140,365,1390,495],8:[1280,420,1672,690],11:[1026,610,1330,790],15:[1312,641,1452,812]};
   const hitBuilding=(x,y)=>{let best=null,ba=1e9;for(const id in BOX){const [x1,y1,x2,y2]=BOX[id];if(x>=x1&&x<=x2&&y>=y1&&y<=y2){const a=(x2-x1)*(y2-y1);if(a<ba){ba=a;best=+id;}}}if(best!=null)return best;for(const id in SPOT){const sp=SPOT[id],cx=(sp.l[0]+sp.d[0])/2,cy=(sp.l[1]+sp.d[1])/2-10,rx=85,ry=Math.max(55,Math.abs(sp.d[1]-sp.l[1])/2);if(((x-cx)/rx)**2+((y-cy)/ry)**2<=1)return +id;}return null;};
 
   // 내가 피우는 모닥불: 한 사람당 하나, 모두에게 보이고 저장됨 (fires/{내 id})
@@ -1074,7 +1074,8 @@ const ORIG={
 11:{t:'유포리아 시즌 3',k:'드라마',c:'샘 레빈슨 극본·연출 · HBO',y:'2026',q:'유포리아 시즌3'},
 12:{t:'가비지타임',k:'웹툰',c:'2사장 작 · 네이버웹툰',y:'',q:'웹툰 가비지타임'},
 13:{t:'상속자들',k:'드라마',c:'김은숙 극본 · SBS',y:'2013',q:'드라마 상속자들'},
-14:{t:'트루먼 쇼',k:'영화',c:'피터 위어 감독 · 앤드루 니콜 각본',y:'1998',q:'영화 트루먼 쇼'}};
+14:{t:'트루먼 쇼',k:'영화',c:'피터 위어 감독 · 앤드루 니콜 각본',y:'1998',q:'영화 트루먼 쇼'},
+15:{t:'모두가 자신의 무가치함과 싸우고 있다',k:'드라마',c:'박해영 극본 · 차영훈 연출 · JTBC',y:'2026',q:'드라마 모두가 자신의 무가치함과 싸우고 있다'}};
 function origCard(w){const o=ORIG[w.id];if(!o)return'';const cls={영화:'film',드라마:'drama',웹툰:'toon',게임:'game'}[o.k]||'film';
   return `<figure class="oc ${cls}"><div class="ocin"><span class="ok">${esc(o.k)} 원작</span><b>${esc(o.t)}</b><span class="ocr">${esc(o.c)}</span>${o.y?`<span class="oy">${esc(o.y)}</span>`:''}</div>
   <a class="olink" href="https://search.naver.com/search.naver?query=${encodeURIComponent(o.q)}" target="_blank" rel="noopener">원작 포스터·소개 보러 가기 ↗</a></figure>`;}
@@ -1296,7 +1297,7 @@ function reader(w){
 function go(h){if(location.hash===h)route();else location.hash=h;}
 const WORK_BGM={1:'letter',2:'tension',3:'night',4:'resolve',5:'letter',6:'hope',7:'hope',8:'desert',9:'tension',10:'resolve',11:'hope',12:'dusk',13:'resolve',14:'clock'};
 // 본문 배경음악: 고른 실제 음원(music/mN.mp3)이 있으면 그것을, 없으면 직접 만든 곡을 튼다
-const WORK_MOOD={1:1,5:1,2:2,9:2,6:3,7:3,11:3,4:4,12:4,13:4,8:5,10:5,3:6,14:7};
+const WORK_MOOD={1:1,5:1,2:2,9:2,6:3,7:3,11:3,4:4,12:4,13:4,8:5,10:5,3:6,14:7,15:3};
 const MOOD_FILE={};
 const WORK_FILE={10:'music/w10.mp3',8:'music/w8.mp3',1:'music/m1.mp3',2:'music/m2.mp3',5:'music/m5.mp3',3:'music/w3.mp3',4:'music/w4.mp3',6:'music/w6.mp3',7:'music/w7.mp3',9:'music/w9.mp3',11:'music/w11.mp3',12:'music/w12.mp3',13:'music/w13.mp3',14:'music/w14.mp3'};
 const MOOD_NAME={1:'따뜻한 피아노',2:'긴장',3:'쓸쓸하지만 희망',4:'다시 일어서기',5:'시대극의 애수',6:'도시의 밤',7:'반복되는 하루'};
