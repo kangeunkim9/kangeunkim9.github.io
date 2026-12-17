@@ -12,6 +12,8 @@
     auth.signInAnonymously().catch(function(e){console.warn('익명 로그인 실패',e);if(!done){done=true;no(e);}});
     setTimeout(function(){if(!done){done=true;no(new Error('timeout'));}},15000);
   });
+  // 방문 기록: 이름 없이, 이 기기(익명 id)가 날짜별로 몇 번 들어왔는지만 notes/{id}/_v 에 셈
+  ready.then(function(u){try{var day=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);var k='wv_'+day;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');rdb.ref('notes/'+u.uid+'/_v/'+day).transaction(function(n){return (n||0)+1;});}catch(e){}}).catch(function(){});
   var clean=function(v){return JSON.parse(JSON.stringify(v===undefined?null:v));};
   var snapDoc=function(id,v){return {id:id,exists:v!=null,data:function(){return v;}};};
   var list=function(v){v=v||{};return {docs:Object.keys(v).map(function(k){return snapDoc(k,v[k]);}),metadata:{fromCache:false}};};
@@ -22,7 +24,7 @@
     };},
     doc:function(p){var ref=rdb.ref(p);return {
       get:function(){return ref.get().then(function(s){return snapDoc(p.split('/').pop(),s.val());});},
-      set:function(d){return ref.set(clean(d));},
+      set:function(d){var v=clean(d);if(/^notes\//.test(p)&&v&&typeof v==='object'){return ref.child('_v').get().then(function(s){if(s.exists())v._v=s.val();return ref.set(v);},function(){return ref.set(v);});}return ref.set(v);},
       update:function(d){return ref.update(clean(d));},
       delete:function(){return ref.remove();}
     };}
